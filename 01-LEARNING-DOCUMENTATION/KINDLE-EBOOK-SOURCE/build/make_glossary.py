@@ -15,7 +15,7 @@ Commands::
     python3 make_glossary.py --check    # lists bold terms in written chapters that have no entry
 
 The check is a heuristic: bold text ending with "." or ":" (lead-in phrases),
-and bold text starting with "Chapter" or "Part", are not treated as terms.
+and bold references such as "Chapter 1" or "Part II", are not treated as terms.
 Bold emphasis that is deliberately not a glossary term is listed in the
 `ignore` array of glossary.toml.
 """
@@ -108,7 +108,7 @@ def check(terms: list[dict]) -> int:
                 continue
             for bold in BOLD.findall(line):
                 text = bold.strip()
-                if text.endswith((".", ":", "?")) or text.startswith(("Chapter", "Part")):
+                if text.endswith((".", ":", "?")) or re.match(r"^(Chapter|Part) [0-9IVX]", text):
                     continue
                 if normalize(text) not in names:
                     missing.setdefault(text, chapter.name)

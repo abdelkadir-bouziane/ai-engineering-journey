@@ -1,0 +1,18 @@
+[project]
+name = "price-model"
+version = "0.1.0"
+description = "Week 2 assignment reference: which model prices a Bordeaux listing best?"
+requires-python = ">=3.12"
+dependencies = []
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+testpaths = ["tests"]
+addopts = "-q"
+
+[tool.ruff]
+line-length = 110
+target-version = "py312"
+
+[tool.ruff.lint]
+extend-select = ["I", "B", "UP"]

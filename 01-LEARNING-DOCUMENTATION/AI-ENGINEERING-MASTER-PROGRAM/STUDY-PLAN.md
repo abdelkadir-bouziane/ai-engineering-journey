@@ -69,18 +69,18 @@ Falling behind is normal on a 24-week program. Use these rules instead of rushin
 ### Week 2: Machine Learning Fundamentals
 
 **Goal:** understand and apply the complete classical ML workflow, and evaluate models honestly.
-**Time budget (21h):** Theory 6h · Lessons 7h · Exercises 2.5h · Mini-project and assignment 4.5h · Review 1h
+**Time budget (21.5h):** Theory 4.5h · Lessons 7.25h · Core exercises 2.5h · Mini-project 2.5h · Assignment 2h · Assessment 1.5h · Notes and review 1.25h
 **Read in the ebook:** Ch. 4 (Mathematics), Ch. 5 (ML Fundamentals), Ch. 6 (Classical Algorithms), Ch. 7 (Features, Evaluation and Model Selection)
 **Library:** [Week 2 README](01-PHASE-1-AI-FOUNDATIONS/WEEK-02-MACHINE-LEARNING/README.md)
 
 | Day | Theory (Kindle) | Practice (computer) | Hours |
 |---|---|---|---|
 | 1 | Ch. 4; Ch. 5 | Lesson 2.1 | 3.5 |
-| 2 | Ch. 6 first half (linear models, trees) | Lessons 2.2, 2.3 | 3.5 |
-| 3 | Ch. 6 second half (ensembles, SVM, K-Means) | Lessons 2.4, 2.5 | 3.5 |
+| 2 | Ch. 6 sections 6.1-6.4 (linear models, logistic regression, trees) | Lessons 2.2, 2.3; Core exercises 2.1.1 and 2.3.1 | 3.5 |
+| 3 | Ch. 6 sections 6.5-6.11 (ensembles, SVM, k-NN, K-Means, PCA) | Lessons 2.4, 2.5; Core exercise 2.4.1 | 3.5 |
 | 4 | Ch. 7 | Lessons 2.6, 2.7 | 3.5 |
-| 5 | - | Core exercises; mini-project: data preparation and baseline | 3.5 |
-| 6 | - | Mini-project: model comparison; assignment report; assessment; tracker | 3.5 |
+| 5 | - | Core exercises 2.6.1 and 2.7.1 (1.25h); mini-project *bank-campaign*, M1 to M6 (2.25h) | 3.5 |
+| 6 | - | Mini-project report (0.25h); assignment: price model comparison (2h); weekly assessment (1.5h); progress tracker (0.25h) | 4 |
 
 **Gate:** you can build a leak-free scikit-learn pipeline, choose the right metric for a problem, use cross-validation, diagnose overfitting, and explain why one model beats another.
 

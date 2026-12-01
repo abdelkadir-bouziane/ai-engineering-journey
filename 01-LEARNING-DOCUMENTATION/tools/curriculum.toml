@@ -91,8 +91,8 @@ lessons = [
   ["07-evaluation-and-model-selection.md", "Model Evaluation, Cross-Validation and Model Selection"],
 ]
 files = ["README.md", "exercises.md", "mini-project.md", "assignment.md", "assessment.md", "interview-questions.md"]
-mini_project = "End-to-end customer churn prediction project with scikit-learn"
-assignment = "Model comparison report: train, compare and explain several models"
+mini_project = "bank-campaign: end-to-end prediction project on real bank marketing data (UCI), with leakage and time-drift checks"
+assignment = "Model comparison report: which model prices an Inside Airbnb listing best? Train, compare and explain four models"
 
 [[weeks]]
 number = 3

@@ -1,0 +1,28 @@
+[project]
+name = "week-02-lessons"
+version = "0.1.0"
+description = "Runnable code for the Week 2 lessons (Machine Learning Fundamentals)"
+requires-python = ">=3.12"
+dependencies = [
+    "numpy>=2.3",
+    "pandas>=3.0",
+    "pyarrow>=20",
+    "scikit-learn>=1.8",
+    "scipy>=1.13",
+    "matplotlib>=3.10",
+    "seaborn>=0.13",
+    "joblib>=1.4",
+]
+
+[dependency-groups]
+dev = [
+    "pytest>=8.4",
+    "ruff>=0.15",
+    "ipykernel",
+]
+
+# No [build-system] table: this folder is a collection of scripts, not an installable package.
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"

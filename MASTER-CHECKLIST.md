@@ -54,6 +54,8 @@ This checklist ensures nothing in the original requirements is forgotten. It map
 
 ### Week 2: Machine Learning Fundamentals
 
+**Status: Done (batch 2.2).** All topics below are covered in Chapters 4-7 and Lessons 2.1-2.7.
+
 | Roadmap topic | Ebook | Library |
 |---|---|---|
 | What is machine learning; supervised and unsupervised learning | Ch 5 | L2.1, L2.5 |
@@ -68,8 +70,8 @@ This checklist ensures nothing in the original requirements is forgotten. It map
 | Random forest, gradient boosting | Ch 6 | L2.4 |
 | K-Means | Ch 6 | L2.5 |
 | Supporting mathematics | Ch 4 | `09-REFERENCE-MATERIAL/math-refresher-exercises.md` |
-| *Practical:* complete ML project; train and evaluate models | | MP (churn prediction) |
-| *Practical:* compare performance; explain results | | A (model comparison report) |
+| *Practical:* complete ML project; train and evaluate models | | MP *bank-campaign* (UCI Bank Marketing) |
+| *Practical:* compare performance; explain results | | A (price model comparison report, Inside Airbnb) |
 
 ### Week 3: Deep Learning with PyTorch
 
@@ -392,10 +394,10 @@ Required theory topics from the ebook specification and the chapters that cover 
 | 1 | The AI Engineering Landscape | I | 1 | **Done** |
 | 2 | Python for Professional AI Development | I | 1 | **Done** |
 | 3 | Numerical Computing and Data Manipulation | I | 1 | **Done** |
-| 4 | The Mathematics Behind Machine Learning | I | 2 | Planned |
-| 5 | How Machines Learn: Machine Learning Fundamentals | I | 2 | Planned |
-| 6 | Classical Machine Learning Algorithms | I | 2 | Planned |
-| 7 | Features, Evaluation and Model Selection | I | 2 | Planned |
+| 4 | The Mathematics Behind Machine Learning | I | 2 | **Done** |
+| 5 | How Machines Learn: Machine Learning Fundamentals | I | 2 | **Done** |
+| 6 | Classical Machine Learning Algorithms | I | 2 | **Done** |
+| 7 | Features, Evaluation and Model Selection | I | 2 | **Done** |
 | 8 | Neural Networks from First Principles | I | 3 | Planned |
 | 9 | Training Deep Neural Networks in Practice | I | 3 | Planned |
 | 10 | Natural Language Processing Foundations | I | 4 | Planned |
@@ -430,7 +432,7 @@ Required theory topics from the ebook specification and the chapters that cover 
 | 39 | From Prototype to Production | VI | 22-23 | Planned |
 | 40 | Professional Practice for AI Engineers | VI | 24 | Planned |
 | - | Conclusion | Back | - | Planned (batch 8) |
-| - | Glossary | Back | - | In progress: 157 terms (Chapters 1-3), generated from `references/glossary.toml`; finalized in batch 8 |
+| - | Glossary | Back | - | In progress: 357 terms (Chapters 1-7), generated from `references/glossary.toml`; finalized in batch 8 |
 | - | References and official documentation | Back | - | Planned (batch 8) |
 
 ## 4. Per-Week Required Elements

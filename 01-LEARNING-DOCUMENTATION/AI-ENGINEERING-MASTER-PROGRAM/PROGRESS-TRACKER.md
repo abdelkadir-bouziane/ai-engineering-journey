@@ -99,7 +99,7 @@ Weeks 21, 22, 23 · Repository URL: ________________
 
 ### Week 1: Advanced Python for AI
 
-**Dates:** ____ to ____ · **Hours logged:** ___ / 21 · **Assessment score:** ___ %
+**Dates:** ____ to ____ · **Hours logged:** ___ / 21.5 · **Assessment score:** ___ %
 
 **Theory (ebook)**
 
@@ -152,7 +152,7 @@ Weeks 21, 22, 23 · Repository URL: ________________
 
 ### Week 2: Machine Learning Fundamentals
 
-**Dates:** ____ to ____ · **Hours logged:** ___ / 21 · **Assessment score:** ___ %
+**Dates:** ____ to ____ · **Hours logged:** ___ / 21.5 · **Assessment score:** ___ %
 
 **Theory (ebook)**
 
@@ -175,8 +175,8 @@ Weeks 21, 22, 23 · Repository URL: ________________
 
 - [ ] Core exercises
 - [ ] Stretch exercises *(optional)*
-- [ ] Mini-project: End-to-end customer churn prediction project with scikit-learn
-- [ ] Assignment: Model comparison report: train, compare and explain several models
+- [ ] Mini-project: bank-campaign: end-to-end prediction project on real bank marketing data (UCI), with leakage and time-drift checks
+- [ ] Assignment: Model comparison report: which model prices an Inside Airbnb listing best? Train, compare and explain four models
 - [ ] Weekly assessment
 - [ ] Three interview questions answered out loud
 
