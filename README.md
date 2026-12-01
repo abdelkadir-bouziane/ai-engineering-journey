@@ -79,7 +79,7 @@ The ebook (`02-KINDLE-EBOOK/AI-Engineering-Complete-Guide.epub`) is a reflowable
 
 ### Option C: USB cable (with Calibre)
 
-Kindle e-readers do not open EPUB files copied directly over USB, so the file must be converted first:
+Kindle e-readers do not open EPUB files copied directly over USB. A ready-made Kindle file, `02-KINDLE-EBOOK/AI-Engineering-Complete-Guide.azw3`, is rebuilt with every new version of the ebook: connect the Kindle, copy that file into its `documents` folder, and eject the Kindle. To convert the EPUB yourself instead:
 
 1. Install [Calibre](https://calibre-ebook.com/) (on Linux: `sudo apt install calibre`, or the installer on the Calibre website).
 2. Add the `.epub` to Calibre, select it, click *Convert books* and choose **AZW3** as the output format.
