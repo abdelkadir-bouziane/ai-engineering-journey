@@ -1,0 +1,39 @@
+# .gitignore for the whole learning journey folder (if you version it as one private repository).
+
+# The three major projects are separate Git repositories: do not track them here.
+03-PRACTICAL-PROJECTS/01-ENTERPRISE-AI-KNOWLEDGE-ASSISTANT/
+03-PRACTICAL-PROJECTS/02-AUTONOMOUS-BUSINESS-AGENT/
+03-PRACTICAL-PROJECTS/03-FINAL-INTEGRATED-AI-PROJECT/
+
+# Secrets
+.env
+.env.*
+!.env.example
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+.ipynb_checkpoints/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+
+# Data and models
+data/raw/
+data/processed/
+*.parquet
+*.pt
+*.pth
+*.safetensors
+mlruns/
+
+# Node
+node_modules/
+
+# Build artifacts (the EPUB itself is kept; delete the next line to stop tracking it)
+*.zip
+
+# OS and editors
+.DS_Store
+.idea/

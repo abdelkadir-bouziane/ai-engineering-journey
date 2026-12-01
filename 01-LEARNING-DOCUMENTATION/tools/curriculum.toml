@@ -1,0 +1,610 @@
+# Machine-readable manifest of the AI Engineering Master Program.
+#
+# This file is the single source of truth for the planned files of every week
+# and project. The `curriculum.py` script reads it to report what exists, what
+# is missing, and to create placeholder READMEs for weeks that are not written yet.
+#
+# Paths are relative to 01-LEARNING-DOCUMENTATION/AI-ENGINEERING-MASTER-PROGRAM/.
+# Ebook chapter numbers refer to KINDLE-EBOOK-SOURCE/book.toml.
+
+program_root = "../AI-ENGINEERING-MASTER-PROGRAM"
+
+[[phases]]
+number = 1
+folder = "01-PHASE-1-AI-FOUNDATIONS"
+title = "AI, Machine Learning and Deep Learning Foundations"
+weeks = [1, 2, 3, 4]
+batch = 2
+
+[[phases]]
+number = 2
+folder = "02-PHASE-2-LLM-APPLICATIONS-RAG"
+title = "LLM Application Development and RAG"
+weeks = [5, 6, 7, 8]
+batch = 3
+
+[[phases]]
+number = 3
+folder = "03-PHASE-3-AI-AGENTS"
+title = "AI Agents and Autonomous Systems"
+weeks = [9, 10, 11, 12]
+batch = 4
+
+[[phases]]
+number = 4
+folder = "04-PHASE-4-PRODUCTION-AI"
+title = "Production-Ready AI Engineering"
+weeks = [13, 14, 15, 16]
+batch = 5
+
+[[phases]]
+number = 5
+folder = "05-PHASE-5-INFRASTRUCTURE-MLOPS"
+title = "AI Infrastructure, Cloud and MLOps"
+weeks = [17, 18, 19, 20]
+batch = 6
+
+[[phases]]
+number = 6
+folder = "06-PHASE-6-FINAL-PROJECT-CAREER"
+title = "Final Project, Portfolio and Career Preparation"
+weeks = [21, 22, 23, 24]
+batch = 7
+
+# ---------------------------------------------------------------------------
+# PHASE 1
+# ---------------------------------------------------------------------------
+
+[[weeks]]
+number = 1
+phase = 1
+folder = "01-PHASE-1-AI-FOUNDATIONS/WEEK-01-ADVANCED-PYTHON"
+title = "Advanced Python for AI"
+chapters = [1, 2, 3]
+lessons = [
+  ["01-professional-python-environments.md", "Professional Python Environments and Dependency Management"],
+  ["02-python-project-structure-and-tooling.md", "Structuring a Professional Python Project"],
+  ["03-advanced-python-for-ai.md", "Advanced Python Features for AI Code"],
+  ["04-pydantic-fundamentals.md", "Pydantic Fundamentals"],
+  ["05-numpy-for-ai.md", "NumPy for AI"],
+  ["06-pandas-data-manipulation.md", "Data Manipulation with Pandas"],
+  ["07-data-cleaning-and-preprocessing.md", "Data Cleaning and Preprocessing"],
+  ["08-visualization-and-notebooks.md", "Data Visualization and Jupyter Notebooks"],
+]
+files = ["README.md", "exercises.md", "mini-project.md", "assignment.md", "assessment.md", "interview-questions.md"]
+mini_project = "datakit: a typed, tested data-processing utility package"
+assignment = "Clean and analyze a real dataset (Inside Airbnb) and ship a small data-analysis application"
+
+[[weeks]]
+number = 2
+phase = 1
+folder = "01-PHASE-1-AI-FOUNDATIONS/WEEK-02-MACHINE-LEARNING"
+title = "Machine Learning Fundamentals"
+chapters = [4, 5, 6, 7]
+lessons = [
+  ["01-ml-workflow-with-scikit-learn.md", "The Machine Learning Workflow with Scikit-learn"],
+  ["02-regression-models.md", "Regression: Linear Models and Regularization"],
+  ["03-classification-models.md", "Classification: Logistic Regression, Decision Trees and SVMs"],
+  ["04-ensemble-methods.md", "Ensembles: Random Forest and Gradient Boosting"],
+  ["05-clustering-with-kmeans.md", "Unsupervised Learning: K-Means Clustering"],
+  ["06-feature-engineering-pipelines.md", "Feature Engineering and Preprocessing Pipelines"],
+  ["07-evaluation-and-model-selection.md", "Model Evaluation, Cross-Validation and Model Selection"],
+]
+files = ["README.md", "exercises.md", "mini-project.md", "assignment.md", "assessment.md", "interview-questions.md"]
+mini_project = "End-to-end customer churn prediction project with scikit-learn"
+assignment = "Model comparison report: train, compare and explain several models"
+
+[[weeks]]
+number = 3
+phase = 1
+folder = "01-PHASE-1-AI-FOUNDATIONS/WEEK-03-DEEP-LEARNING-PYTORCH"
+title = "Deep Learning with PyTorch"
+chapters = [8, 9]
+lessons = [
+  ["01-neural-network-from-scratch.md", "A Neural Network from Scratch with NumPy"],
+  ["02-pytorch-tensors-and-autograd.md", "PyTorch Tensors, Autograd and Devices"],
+  ["03-building-models-with-nn-module.md", "Building Models with nn.Module: Layers, Activations and Losses"],
+  ["04-training-and-evaluation-pipelines.md", "Training and Evaluation Pipelines"],
+  ["05-optimizers-and-regularization.md", "Optimizers, Learning Rates and Regularization"],
+  ["06-gpu-saving-loading-reproducibility.md", "GPU Acceleration, Saving, Loading and Reproducibility"],
+]
+files = ["README.md", "exercises.md", "mini-project.md", "assignment.md", "assessment.md", "interview-questions.md"]
+mini_project = "Image classifier (Fashion-MNIST) with a complete training pipeline and checkpoints"
+assignment = "Experiment report: the effect of regularization and optimizers on generalization"
+
+[[weeks]]
+number = 4
+phase = 1
+folder = "01-PHASE-1-AI-FOUNDATIONS/WEEK-04-NLP-TRANSFORMERS-LLMS"
+title = "NLP, Transformers and LLM Fundamentals"
+chapters = [10, 11, 12]
+lessons = [
+  ["01-text-preprocessing-and-tokenization.md", "Text Preprocessing and Tokenization in Practice"],
+  ["02-word-embeddings.md", "Word Embeddings and Semantic Representations"],
+  ["03-self-attention-and-transformer-block.md", "Implementing Self-Attention and a Transformer Block"],
+  ["04-hugging-face-transformers.md", "Hugging Face Transformers: Pipelines, Models and Tokenizers"],
+  ["05-text-generation-and-decoding.md", "Text Generation, Decoding and Sampling Parameters"],
+  ["06-fine-tuning-text-classification.md", "Fine-Tuning a Pretrained Model for Text Classification"],
+  ["07-first-steps-with-llm-apis.md", "First Steps with LLM APIs and Local Models"],
+]
+files = ["README.md", "exercises.md", "mini-project.md", "assignment.md", "assessment.md", "interview-questions.md", "phase-1-review.md"]
+mini_project = "Support ticket classifier and reply generator served with FastAPI"
+assignment = "Compare a fine-tuned small model with a zero-shot LLM on the same classification task"
+
+# ---------------------------------------------------------------------------
+# PHASE 2
+# ---------------------------------------------------------------------------
+
+[[weeks]]
+number = 5
+phase = 2
+folder = "02-PHASE-2-LLM-APPLICATIONS-RAG/WEEK-05-LLM-APPLICATIONS"
+title = "LLM Application Development"
+chapters = [13, 14, 15]
+lessons = [
+  ["01-llm-apis-in-depth.md", "LLM APIs in Depth: OpenAI and Anthropic"],
+  ["02-prompt-engineering.md", "Prompt Engineering for Applications"],
+  ["03-structured-outputs.md", "Structured Outputs and JSON with Pydantic"],
+  ["04-function-and-tool-calling.md", "Function Calling and Tool Use"],
+  ["05-streaming-responses.md", "Streaming Responses with FastAPI and React"],
+  ["06-conversation-and-context-management.md", "Conversation History and Context Management"],
+  ["07-reliability-and-cost-control.md", "Reliability: Errors, Retries, Rate Limits and Cost Control"],
+]
+files = ["README.md", "exercises.md", "mini-project.md", "assignment.md", "assessment.md", "interview-questions.md"]
+mini_project = "LLM Chat Service: a professional FastAPI LLM API with streaming, structured outputs and a React UI"
+assignment = "Provider-agnostic LLM client with retries, cost tracking and tests"
+
+[[weeks]]
+number = 6
+phase = 2
+folder = "02-PHASE-2-LLM-APPLICATIONS-RAG/WEEK-06-EMBEDDINGS-VECTOR-DATABASES"
+title = "Embeddings and Vector Databases"
+chapters = [16, 17]
+lessons = [
+  ["01-generating-embeddings.md", "Generating Embeddings with APIs and Open-Source Models"],
+  ["02-similarity-search-from-scratch.md", "Similarity Search from Scratch"],
+  ["03-postgresql-pgvector.md", "PostgreSQL and pgvector"],
+  ["04-qdrant.md", "Qdrant: A Dedicated Vector Database"],
+  ["05-keyword-vs-semantic-search.md", "Keyword Search versus Semantic Search"],
+  ["06-hybrid-search-and-reranking.md", "Hybrid Search and Reranking"],
+]
+files = ["README.md", "exercises.md", "mini-project.md", "assignment.md", "assessment.md", "interview-questions.md"]
+mini_project = "Semantic search engine over a real document collection"
+assignment = "Search quality report: keyword versus semantic versus hybrid search"
+
+[[weeks]]
+number = 7
+phase = 2
+folder = "02-PHASE-2-LLM-APPLICATIONS-RAG/WEEK-07-RAG-FUNDAMENTALS"
+title = "Retrieval-Augmented Generation (RAG)"
+chapters = [18]
+lessons = [
+  ["01-rag-from-scratch.md", "RAG from Scratch: A Minimal Pipeline Without Frameworks"],
+  ["02-document-ingestion-and-pdf-extraction.md", "Document Ingestion and PDF Text Extraction"],
+  ["03-chunking-strategies.md", "Chunking Strategies, Chunk Size and Overlap"],
+  ["04-grounded-generation-and-citations.md", "Metadata, Context Construction, Grounded Generation and Citations"],
+  ["05-rag-with-langchain.md", "RAG with LangChain"],
+  ["06-rag-with-llamaindex.md", "RAG with LlamaIndex"],
+  ["07-rag-evaluation-fundamentals.md", "RAG Evaluation Fundamentals"],
+]
+files = ["README.md", "exercises.md", "assignment.md", "assessment.md", "interview-questions.md"]
+assignment = "Major Project 1, milestones M01 to M04"
+
+[[weeks]]
+number = 8
+phase = 2
+folder = "02-PHASE-2-LLM-APPLICATIONS-RAG/WEEK-08-ADVANCED-RAG"
+title = "Advanced RAG and Major Project 1"
+chapters = [19, 20]
+lessons = [
+  ["01-query-transformation.md", "Query Transformation: Rewriting, Expansion, Multi-Query and HyDE"],
+  ["02-hybrid-retrieval-and-reranking-in-rag.md", "Hybrid Retrieval, Reranking and Metadata Filtering in RAG"],
+  ["03-contextual-and-parent-child-retrieval.md", "Contextual Retrieval and Parent-Child Retrieval"],
+  ["04-retrieval-optimization-and-failure-analysis.md", "Retrieval Optimization and RAG Failure Analysis"],
+]
+files = ["README.md", "exercises.md", "assignment.md", "assessment.md", "interview-questions.md", "phase-2-review.md"]
+assignment = "Major Project 1, milestones M05 to M10"
+
+# ---------------------------------------------------------------------------
+# PHASE 3
+# ---------------------------------------------------------------------------
+
+[[weeks]]
+number = 9
+phase = 3
+folder = "03-PHASE-3-AI-AGENTS/WEEK-09-AGENT-FUNDAMENTALS"
+title = "AI Agent Fundamentals"
+chapters = [21, 22]
+lessons = [
+  ["01-agent-loop-from-scratch.md", "What Makes an Agent: Building an Agent Loop from Scratch"],
+  ["02-designing-tools-and-external-apis.md", "Designing Tools and Connecting External APIs"],
+  ["03-reasoning-and-planning-patterns.md", "Reasoning and Planning Patterns"],
+  ["04-memory-and-state.md", "Memory and State Management"],
+  ["05-human-in-the-loop-and-limitations.md", "Human-in-the-Loop, Guardrails and Agent Limitations"],
+  ["06-agent-framework-landscape.md", "The Agent Framework Landscape"],
+]
+files = ["README.md", "exercises.md", "mini-project.md", "assignment.md", "assessment.md", "interview-questions.md"]
+mini_project = "Multi-step travel research agent using free, keyless public APIs"
+assignment = "Add memory and an approval step to the agent, with tests"
+
+[[weeks]]
+number = 10
+phase = 3
+folder = "03-PHASE-3-AI-AGENTS/WEEK-10-LANGGRAPH"
+title = "LangGraph and Advanced Agents"
+chapters = [23, 24]
+lessons = [
+  ["01-langgraph-fundamentals.md", "LangGraph Fundamentals: State, Nodes, Edges and Reducers"],
+  ["02-conditional-routing-and-tool-agents.md", "Conditional Routing, Loops and Tool-Calling Agents"],
+  ["03-checkpointing-and-persistence.md", "Checkpointing, Persistence and Threads"],
+  ["04-human-approval-with-interrupts.md", "Human Approval with Interrupts"],
+  ["05-error-handling-and-recovery.md", "Error Handling, Retries and Recovery"],
+  ["06-multi-agent-systems.md", "Multi-Agent Systems: Supervisors, Handoffs and Subgraphs"],
+  ["07-workflows-vs-agents.md", "Choosing Between Workflows, Agents and Multi-Agent Systems"],
+]
+files = ["README.md", "exercises.md", "mini-project.md", "assignment.md", "assessment.md", "interview-questions.md"]
+mini_project = "Invoice approval workflow with LangGraph, PostgreSQL persistence and human approval"
+assignment = "Convert the Week 9 agent into a LangGraph application with checkpoints"
+
+[[weeks]]
+number = 11
+phase = 3
+folder = "03-PHASE-3-AI-AGENTS/WEEK-11-MCP-INTEGRATIONS"
+title = "MCP and External Integrations"
+chapters = [25]
+lessons = [
+  ["01-mcp-in-practice.md", "MCP in Practice: Hosts, Clients, Servers and the Inspector"],
+  ["02-building-an-mcp-server.md", "Building an MCP Server in Python: Tools, Resources and Prompts"],
+  ["03-transports-and-deployment.md", "Transports and Deployment: stdio and Streamable HTTP"],
+  ["04-building-an-mcp-client.md", "Building an MCP Client and Connecting It to an LLM Application"],
+  ["05-integrating-external-apis.md", "Integrating External APIs Through MCP"],
+  ["06-mcp-security-and-authorization.md", "MCP Authentication, Authorization and Security"],
+]
+files = ["README.md", "exercises.md", "mini-project.md", "assignment.md", "assessment.md", "interview-questions.md"]
+mini_project = "Business systems MCP server (inventory, vendors, budgets) reused in Major Project 2"
+assignment = "Connect the MCP server to a LangGraph agent and to an MCP-capable desktop client"
+
+[[weeks]]
+number = 12
+phase = 3
+folder = "03-PHASE-3-AI-AGENTS/WEEK-12-AUTONOMOUS-AGENT-PROJECT"
+title = "Major Project 2: Autonomous Business Agent"
+chapters = [26]
+lessons = []
+files = ["README.md", "assessment.md", "interview-questions.md", "phase-3-review.md"]
+
+# ---------------------------------------------------------------------------
+# PHASE 4
+# ---------------------------------------------------------------------------
+
+[[weeks]]
+number = 13
+phase = 4
+folder = "04-PHASE-4-PRODUCTION-AI/WEEK-13-EVALUATION"
+title = "LLM and RAG Evaluation"
+chapters = [27]
+lessons = [
+  ["01-why-ai-evaluation-is-hard.md", "Why Evaluating AI Systems Is Hard, and How to Start"],
+  ["02-evaluation-datasets.md", "Building Evaluation and Golden Datasets"],
+  ["03-retrieval-metrics.md", "Retrieval Metrics: Precision@K, Recall@K, MRR and NDCG"],
+  ["04-generation-quality-metrics.md", "Generation Quality: Relevance, Faithfulness, Groundedness and Hallucinations"],
+  ["05-llm-as-a-judge.md", "LLM-as-a-Judge: Design, Bias and Calibration"],
+  ["06-evaluation-pipelines-and-regression-testing.md", "Evaluation Pipelines and Regression Testing"],
+  ["07-evaluating-agents.md", "Evaluating Agents"],
+]
+files = ["README.md", "exercises.md", "assignment.md", "assessment.md", "interview-questions.md"]
+assignment = "Evaluate Major Project 1, identify weaknesses, improve it and write an evaluation report"
+
+[[weeks]]
+number = 14
+phase = 4
+folder = "04-PHASE-4-PRODUCTION-AI/WEEK-14-OBSERVABILITY-TESTING"
+title = "Testing, Observability and Monitoring"
+chapters = [28, 29]
+lessons = [
+  ["01-testing-strategy-for-ai-apps.md", "A Testing Strategy for AI Applications"],
+  ["02-unit-integration-tests-mocked-llms.md", "Unit and Integration Testing with Mocked LLMs"],
+  ["03-end-to-end-testing.md", "End-to-End Testing"],
+  ["04-tracing-with-langfuse.md", "Tracing LLM Applications with Langfuse"],
+  ["05-opentelemetry.md", "OpenTelemetry: Traces, Metrics and Logs"],
+  ["06-monitoring-tokens-latency-cost.md", "Monitoring Tokens, Latency, Cost and Errors"],
+  ["07-production-debugging.md", "Debugging AI Systems in Production"],
+]
+files = ["README.md", "exercises.md", "assignment.md", "assessment.md", "interview-questions.md"]
+assignment = "Add complete tests, Langfuse tracing and OpenTelemetry monitoring to both major projects"
+
+[[weeks]]
+number = 15
+phase = 4
+folder = "04-PHASE-4-PRODUCTION-AI/WEEK-15-AI-SECURITY"
+title = "AI Security"
+chapters = [30]
+lessons = [
+  ["01-threat-modeling-and-owasp-llm-top-10.md", "Threat Modeling AI Applications and the OWASP Top 10 for LLMs"],
+  ["02-prompt-injection-attacks.md", "Prompt Injection: Direct and Indirect Attacks"],
+  ["03-defending-against-prompt-injection.md", "Defending Against Prompt Injection"],
+  ["04-data-leakage-and-sensitive-information.md", "Data Leakage and Sensitive Information Protection"],
+  ["05-securing-tools-and-agents.md", "Securing Tools and Agents: Least Privilege and Excessive Agency"],
+  ["06-input-output-validation-and-guardrails.md", "Input Validation, Output Validation and Guardrails"],
+  ["07-secure-retrieval-and-access-control.md", "Secure Document Retrieval and Access Control"],
+  ["08-ai-security-testing.md", "AI Security Testing and Red Teaming"],
+]
+files = ["README.md", "exercises.md", "assignment.md", "assessment.md", "interview-questions.md"]
+assignment = "Security audit and hardening of both major projects, with a prompt-injection test suite"
+
+[[weeks]]
+number = 16
+phase = 4
+folder = "04-PHASE-4-PRODUCTION-AI/WEEK-16-PERFORMANCE-OPTIMIZATION"
+title = "Performance and Cost Optimization"
+chapters = [31]
+lessons = [
+  ["01-measuring-latency-and-cost.md", "Measuring Latency, Throughput and Cost"],
+  ["02-token-and-prompt-optimization.md", "Token Optimization, Prompt Optimization and Prompt Caching"],
+  ["03-caching-and-semantic-caching.md", "Response Caching and Semantic Caching"],
+  ["04-model-selection-and-routing.md", "Model Selection and Model Routing"],
+  ["05-batching-parallelism-rate-limits.md", "Batching, Parallel Execution and Rate-Limit Management"],
+  ["06-retrieval-performance.md", "Retrieval Performance Optimization"],
+  ["07-reliability-and-scalability.md", "Reliability and Scalability Patterns"],
+]
+files = ["README.md", "exercises.md", "assignment.md", "assessment.md", "interview-questions.md", "phase-4-review.md"]
+assignment = "Optimize Major Project 1 and document cost and latency before and after"
+
+# ---------------------------------------------------------------------------
+# PHASE 5
+# ---------------------------------------------------------------------------
+
+[[weeks]]
+number = 17
+phase = 5
+folder = "05-PHASE-5-INFRASTRUCTURE-MLOPS/WEEK-17-DOCKER-CICD"
+title = "Docker and CI/CD"
+chapters = [32, 33]
+lessons = [
+  ["01-docker-fundamentals.md", "Docker Fundamentals for AI Engineers"],
+  ["02-production-dockerfiles-for-python.md", "Production Dockerfiles for Python AI Services"],
+  ["03-containerizing-the-frontend.md", "Containerizing the React Frontend"],
+  ["04-docker-compose.md", "Docker Compose for Multi-Service AI Applications"],
+  ["05-configuration-and-secrets.md", "Environment Variables and Secrets Management"],
+  ["06-ci-cd-and-gitlab.md", "CI/CD Fundamentals and GitLab CI/CD"],
+  ["07-build-test-deploy-pipelines.md", "Build, Test and Deployment Pipelines"],
+]
+files = ["README.md", "exercises.md", "assignment.md", "assessment.md", "interview-questions.md"]
+assignment = "Containerize both major projects and create GitLab CI/CD pipelines"
+
+[[weeks]]
+number = 18
+phase = 5
+folder = "05-PHASE-5-INFRASTRUCTURE-MLOPS/WEEK-18-AWS"
+title = "AWS for AI Engineers"
+chapters = [34]
+lessons = [
+  ["01-cloud-and-aws-fundamentals.md", "Cloud Fundamentals and Setting Up AWS Safely"],
+  ["02-iam.md", "IAM: Identities, Policies and Roles"],
+  ["03-networking-vpc-security-groups.md", "Networking: VPCs, Subnets and Security Groups"],
+  ["04-ec2-s3-ecr.md", "Compute and Storage: EC2, S3 and ECR"],
+  ["05-load-balancing-and-deployment-architecture.md", "Load Balancing and Deployment Architecture"],
+  ["06-cloud-cost-management.md", "Cloud Cost Management"],
+]
+files = ["README.md", "exercises.md", "assignment.md", "assessment.md", "interview-questions.md"]
+assignment = "Deploy Major Project 1 on AWS with S3 document storage and secure access"
+
+[[weeks]]
+number = 19
+phase = 5
+folder = "05-PHASE-5-INFRASTRUCTURE-MLOPS/WEEK-19-KUBERNETES"
+title = "Kubernetes"
+chapters = [35]
+lessons = [
+  ["01-kubernetes-architecture-and-local-clusters.md", "Kubernetes Architecture and Local Clusters"],
+  ["02-pods-deployments-services.md", "Pods, Deployments and Services"],
+  ["03-configmaps-and-secrets.md", "ConfigMaps and Secrets"],
+  ["04-persistent-volumes.md", "Persistent Volumes and Stateful Workloads"],
+  ["05-ingress-and-gateway-api.md", "Ingress, the Gateway API and External Access"],
+  ["06-health-checks-resources-scaling.md", "Health Checks, Resource Limits and Autoscaling"],
+  ["07-rolling-updates-and-deploying-ai-apps.md", "Rolling Updates and Deploying an AI Application"],
+]
+files = ["README.md", "exercises.md", "assignment.md", "assessment.md", "interview-questions.md"]
+assignment = "Deploy Major Project 1 to a local Kubernetes cluster with scaling and health checks"
+
+[[weeks]]
+number = 20
+phase = 5
+folder = "05-PHASE-5-INFRASTRUCTURE-MLOPS/WEEK-20-MLOPS-MODEL-SERVING"
+title = "MLOps and Model Serving"
+chapters = [36, 37]
+lessons = [
+  ["01-mlops-and-ml-lifecycle.md", "MLOps and the Machine Learning Lifecycle"],
+  ["02-experiment-tracking-with-mlflow.md", "Experiment Tracking with MLflow"],
+  ["03-model-registry-and-versioning.md", "Model Versioning and the MLflow Model Registry"],
+  ["04-deploying-and-serving-models.md", "Deploying and Serving Models"],
+  ["05-model-monitoring-and-drift.md", "Model Monitoring and Drift"],
+  ["06-gpu-inference-fundamentals.md", "GPU Inference Fundamentals"],
+  ["07-serving-llms-with-vllm.md", "Serving LLMs with vLLM"],
+  ["08-hosted-vs-self-hosted.md", "Hosted LLM APIs versus Self-Hosted Inference"],
+]
+files = ["README.md", "exercises.md", "assignment.md", "assessment.md", "interview-questions.md", "phase-5-review.md"]
+assignment = "MLflow experiment, model deployment, vLLM exploration and a hosted-versus-self-hosted report"
+
+# ---------------------------------------------------------------------------
+# PHASE 6
+# ---------------------------------------------------------------------------
+
+[[weeks]]
+number = 21
+phase = 6
+folder = "06-PHASE-6-FINAL-PROJECT-CAREER/WEEK-21-ARCHITECTURE-PLANNING"
+title = "Final Architecture and Project Planning"
+chapters = [38]
+lessons = [
+  ["01-product-requirements-for-ai-products.md", "Writing Product Requirements for AI Products"],
+  ["02-system-design-for-the-final-project.md", "System Design for the Final Project"],
+  ["03-data-model-and-api-contracts.md", "Data Model and API Contracts"],
+  ["04-technology-choices-and-adrs.md", "Technology Choices and Architecture Decision Records"],
+  ["05-milestones-testing-deployment-strategy.md", "Milestones, Testing Strategy and Deployment Strategy"],
+]
+files = ["README.md", "exercises.md", "assignment.md", "assessment.md", "interview-questions.md"]
+assignment = "Complete design package for the final integrated project"
+
+[[weeks]]
+number = 22
+phase = 6
+folder = "06-PHASE-6-FINAL-PROJECT-CAREER/WEEK-22-IMPLEMENTATION"
+title = "Final Project Implementation"
+chapters = [39]
+lessons = [
+  ["01-executing-a-large-ai-project.md", "Executing a Large AI Project: Vertical Slices and Daily Workflow"],
+]
+files = ["README.md", "assessment.md"]
+
+[[weeks]]
+number = 23
+phase = 6
+folder = "06-PHASE-6-FINAL-PROJECT-CAREER/WEEK-23-PRODUCTION-READINESS"
+title = "Production Readiness"
+chapters = [39]
+lessons = [
+  ["01-production-readiness-review.md", "The Production Readiness Review"],
+  ["02-deployment-and-operations-runbooks.md", "Deployment, Operations and Runbooks"],
+]
+files = ["README.md", "assignment.md", "assessment.md"]
+assignment = "Production readiness report for the final project"
+
+[[weeks]]
+number = 24
+phase = 6
+folder = "06-PHASE-6-FINAL-PROJECT-CAREER/WEEK-24-CAREER-PREPARATION"
+title = "Portfolio and Career Preparation"
+chapters = [40]
+lessons = [
+  ["01-github-portfolio.md", "Building a Professional GitHub Portfolio"],
+  ["02-technical-documentation-and-readmes.md", "Writing Technical Documentation and READMEs"],
+  ["03-architecture-diagrams.md", "Architecture Diagrams That Communicate"],
+  ["04-cv-and-linkedin-positioning.md", "CV and LinkedIn Positioning for AI Engineering Roles"],
+  ["05-international-remote-job-search.md", "Finding and Applying for International Remote Roles"],
+  ["06-ai-engineering-interview-process.md", "The AI Engineering Interview Process"],
+  ["07-explaining-ai-projects.md", "Explaining Your AI Projects to Recruiters and Engineers"],
+  ["08-negotiating-remote-offers.md", "Negotiating International Remote Offers"],
+]
+files = ["README.md", "exercises.md", "assignment.md", "assessment.md", "FINAL-SKILLS-ASSESSMENT.md"]
+assignment = "Publish the portfolio, finalize CV and LinkedIn, and complete two mock interviews"
+
+# ---------------------------------------------------------------------------
+# MAJOR PROJECTS
+# ---------------------------------------------------------------------------
+
+[[projects]]
+id = "P1"
+folder = "02-PHASE-2-LLM-APPLICATIONS-RAG/MAJOR-PROJECT-01-ENTERPRISE-KNOWLEDGE-ASSISTANT"
+title = "Enterprise AI Knowledge Assistant"
+weeks = [7, 8]
+batch = 3
+files = [
+  "README.md", "01-requirements.md", "02-architecture.md", "03-database-schema.md", "04-api-design.md",
+  "05-setup-and-folder-structure.md", "06-implementation-plan.md", "07-testing-strategy.md",
+  "08-security.md", "09-deployment.md", "10-troubleshooting.md", "11-final-result-and-improvements.md",
+]
+milestones = [
+  ["M01-project-skeleton.md", "Project skeleton: monorepo, FastAPI, React, PostgreSQL with Docker Compose"],
+  ["M02-authentication-and-organizations.md", "Authentication, users, organizations and roles"],
+  ["M03-document-upload-and-storage.md", "Document upload, storage and ingestion jobs"],
+  ["M04-extraction-chunking-embeddings.md", "Text extraction, chunking, embeddings and pgvector storage"],
+  ["M05-retrieval-and-grounded-answers.md", "Retrieval and grounded answers with citations and streaming"],
+  ["M06-conversations-and-history.md", "Conversations and history"],
+  ["M07-permissions-and-access-control.md", "Permissions and permission-aware retrieval"],
+  ["M08-frontend.md", "React frontend: documents, chat and citations"],
+  ["M09-advanced-retrieval.md", "Advanced retrieval: hybrid search, reranking and query rewriting"],
+  ["M10-logging-errors-tests-docker.md", "Logging, error handling, tests, Docker and documentation"],
+]
+
+[[projects]]
+id = "P2"
+folder = "03-PHASE-3-AI-AGENTS/MAJOR-PROJECT-02-AUTONOMOUS-BUSINESS-AGENT"
+title = "Autonomous Business Agent (Procurement Operations Agent)"
+weeks = [11, 12]
+batch = 4
+files = [
+  "README.md", "01-requirements.md", "02-architecture.md", "03-database-schema.md", "04-api-design.md",
+  "05-setup-and-folder-structure.md", "06-implementation-plan.md", "07-testing-strategy.md",
+  "08-security.md", "09-deployment.md", "10-troubleshooting.md", "11-final-result-and-improvements.md",
+]
+milestones = [
+  ["M01-domain-and-mock-systems.md", "Business domain model and mock business systems"],
+  ["M02-mcp-servers.md", "MCP servers for the business systems"],
+  ["M03-policy-knowledge-base.md", "Policy knowledge base (reusing the Project 1 RAG pipeline)"],
+  ["M04-agent-graph-understand-retrieve-analyze.md", "LangGraph workflow: understand, retrieve, search, analyze and plan"],
+  ["M05-execution-and-approval-gates.md", "Tool execution with human approval gates"],
+  ["M06-persistence-history-audit.md", "Persistence, execution history and audit log"],
+  ["M07-authentication-and-authorization.md", "Authentication, authorization and tool permissions"],
+  ["M08-frontend.md", "React frontend: requests, live progress, approval inbox and history"],
+  ["M09-errors-logging-tests.md", "Error handling, logging and tests"],
+  ["M10-docker-and-documentation.md", "Docker configuration and documentation"],
+]
+
+[[projects]]
+id = "P3"
+folder = "06-PHASE-6-FINAL-PROJECT-CAREER/FINAL-PROJECT-INTEGRATED-AI-PLATFORM"
+title = "Final Integrated AI Project (default: Customer Support Operations Platform)"
+weeks = [21, 22, 23]
+batch = 7
+files = [
+  "README.md", "01-requirements.md", "02-architecture.md", "03-database-schema.md", "04-api-design.md",
+  "05-setup-and-folder-structure.md", "06-implementation-plan.md", "07-testing-strategy.md",
+  "08-security.md", "09-deployment.md", "10-troubleshooting.md", "11-final-result-and-improvements.md",
+]
+milestones = [
+  ["M01-foundation.md", "Foundation: repository, CI, authentication and multi-tenancy"],
+  ["M02-knowledge-base.md", "Knowledge base: ingestion and hybrid retrieval"],
+  ["M03-ticket-intake.md", "Ticket intake, classification and routing"],
+  ["M04-answer-drafting.md", "Grounded answer drafting with citations"],
+  ["M05-mcp-integrations.md", "MCP integrations: CRM, billing and issue tracker"],
+  ["M06-resolution-agent.md", "Resolution agent with LangGraph and approvals"],
+  ["M07-agent-console-frontend.md", "Agent console frontend"],
+  ["M08-testing.md", "Unit, integration and end-to-end tests"],
+  ["M09-evaluation-and-security.md", "Evaluation suite and security hardening"],
+  ["M10-observability-and-optimization.md", "Observability, cost and latency optimization"],
+  ["M11-cloud-deployment.md", "Containerization and cloud deployment"],
+  ["M12-documentation-and-demo.md", "Documentation, demo and portfolio packaging"],
+]
+
+# ---------------------------------------------------------------------------
+# SHARED SECTIONS
+# ---------------------------------------------------------------------------
+
+[[sections]]
+folder = "00-FOUNDATIONS"
+batch = 1
+files = [
+  "README.md", "01-development-environment-setup.md", "02-api-keys-accounts-and-costs.md",
+  "03-how-to-study-this-program.md", "04-git-workflow-for-learning.md",
+]
+
+[[sections]]
+folder = "08-INTERVIEW-PREPARATION"
+batch = 7
+files = [
+  "README.md", "01-ml-dl-fundamentals.md", "02-nlp-transformers-llms.md",
+  "03-llm-applications-and-prompting.md", "04-embeddings-vector-search-rag.md",
+  "05-agents-langgraph-mcp.md", "06-evaluation-testing-observability.md", "07-ai-security.md",
+  "08-performance-and-cost.md", "09-infrastructure-and-mlops.md", "10-system-design-interviews.md",
+  "11-coding-interviews.md", "12-behavioral-and-project-stories.md", "13-mock-interview-plans.md",
+]
+
+[[sections]]
+folder = "09-REFERENCE-MATERIAL"
+batch = 7
+files = [
+  "README.md", "GLOSSARY.md", "math-refresher-exercises.md", "cheatsheet-python-numpy-pandas.md",
+  "cheatsheet-scikit-learn.md", "cheatsheet-pytorch.md", "cheatsheet-llm-apis.md",
+  "cheatsheet-sql-pgvector.md", "cheatsheet-docker-compose.md", "cheatsheet-gitlab-ci.md",
+  "cheatsheet-aws-cli.md", "cheatsheet-kubectl.md", "decision-guides.md",
+]
+
+[[sections]]
+folder = "10-TEMPLATES"
+batch = 1
+files = [
+  "README.md", "STYLE-GUIDE.md", "LESSON-TEMPLATE.md", "WEEK-README-TEMPLATE.md",
+  "PROJECT-README-TEMPLATE.md", "ADR-TEMPLATE.md", "WEEKLY-REVIEW-TEMPLATE.md",
+  "DESIGN-DOC-TEMPLATE.md", "EVALUATION-REPORT-TEMPLATE.md", "INCIDENT-POSTMORTEM-TEMPLATE.md",
+]

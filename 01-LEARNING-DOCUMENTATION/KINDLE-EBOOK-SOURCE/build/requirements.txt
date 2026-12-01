@@ -1,0 +1,4 @@
+# Build dependencies for the ebook.
+# pypandoc-binary bundles a pandoc executable (pandoc 3.9 at the time of writing).
+pypandoc-binary>=1.15
+Pillow>=11.0

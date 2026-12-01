@@ -1,0 +1,21 @@
+ticket_id,created_at,channel,category,priority,first_response_minutes,satisfaction
+T-10001,2026-01-05 10:12:00,phone,account,high,5.6,5.0
+T-10002,2026-01-05 11:46:00,email,technical,medium,99.3,4.0
+T-10003,2026-01-05 12:33:00,web_form,shipping,urgent,27.6,4.0
+T-10004,2026-01-05 12:51:00,email,account,medium,39.0,
+T-10005,2026-01-05 12:55:00,chat,billing,low,44.8,
+T-10006,2026-01-05 14:25:00,email,other,high,59.2,4.0
+T-10007,2026-01-05 15:07:00,chat,account,medium,77.6,1.0
+T-10008,2026-01-05 15:26:00,email,account,low,99.1,3.0
+T-10009,2026-01-05 15:57:00,email,billing,low,56.6,
+T-10010,2026-01-05 18:30:00,chat,technical,medium,22.3,5.0
+T-10013,2026-01-05 20:16:00,web_form,account,low,33.7,
+T-10015,2026-01-05 23:02:00,chat,technical,medium,72.9,3.0
+T-10016,2026-01-05 23:33:00,chat,billing,medium,111.5,
+T-10024,2026-01-06 03:34:00,web_form,shipping,low,60.0,
+T-10025,2026-01-06 05:26:00,phone,account,medium,120.2,3.0
+T-10026,2026-01-06 06:19:00,web_form,billing,medium,20.6,5.0
+T-10030,2026-01-06 08:23:00,web_form,account,medium,8.9,
+T-10038,2026-01-06 15:01:00,phone,technical,low,68.7,4.0
+T-10042,2026-01-06 17:36:00,phone,shipping,high,17.9,4.0
+T-10050,2026-01-07 02:05:00,phone,billing,low,59.8,3.0

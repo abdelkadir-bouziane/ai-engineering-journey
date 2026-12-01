@@ -1,0 +1,349 @@
+# Ebook manifest: metadata and reading order.
+#
+# build/build_epub.py reads this file, assembles the Markdown sources in the
+# order below and produces an EPUB 3 file with pandoc.
+# Paths are relative to this folder (KINDLE-EBOOK-SOURCE/).
+
+# Front matter (in reading order). The title page and the table of contents
+# are generated automatically by pandoc from the metadata above.
+front_matter = [
+  "chapters/00-front-matter/copyright.md",
+  "chapters/00-front-matter/how-to-use-this-book.md",
+]
+
+back_matter = [
+  "chapters/99-back-matter/conclusion.md",
+  "chapters/99-back-matter/glossary.md",
+  "chapters/99-back-matter/references.md",
+]
+
+[metadata]
+title = "AI Engineering: The Complete Guide"
+subtitle = "Theory for Applied AI and LLM Engineers, from Machine Learning Foundations to Production AI Systems"
+creator = "AI Engineering Master Program"
+language = "en-US"
+identifier = "urn:uuid:6f1c2a8e-3b7d-4e5a-9c2f-8d4b1e7a5c30"
+publisher = "Personal study edition (not for sale)"
+rights = "Personal study material. Not published or offered for sale. Trademarks belong to their respective owners."
+subject = ["Artificial intelligence", "Machine learning", "Large language models", "Software engineering"]
+description = "A theory-only textbook that accompanies the 24-week AI Engineering Master Program. It explains machine learning, deep learning, transformers, LLM applications, retrieval-augmented generation, AI agents, evaluation, security, infrastructure and MLOps for software engineers who are moving into AI engineering."
+cover_image = "assets/cover.jpg"
+stylesheet = "assets/kindle.css"
+output = "../../02-KINDLE-EBOOK/AI-Engineering-Complete-Guide.epub"
+
+[[parts]]
+number = 1
+title = "AI and Machine Learning Foundations"
+intro = "chapters/part-1/00-part-intro.md"
+weeks = "1-4"
+
+[[parts]]
+number = 2
+title = "LLM Applications and Retrieval-Augmented Generation"
+intro = "chapters/part-2/00-part-intro.md"
+weeks = "5-8"
+
+[[parts]]
+number = 3
+title = "AI Agents and Autonomous Systems"
+intro = "chapters/part-3/00-part-intro.md"
+weeks = "9-12"
+
+[[parts]]
+number = 4
+title = "Production-Ready AI Engineering"
+intro = "chapters/part-4/00-part-intro.md"
+weeks = "13-16"
+
+[[parts]]
+number = 5
+title = "AI Infrastructure and MLOps"
+intro = "chapters/part-5/00-part-intro.md"
+weeks = "17-20"
+
+[[parts]]
+number = 6
+title = "Advanced AI System Design and Professional Practice"
+intro = "chapters/part-6/00-part-intro.md"
+weeks = "21-24"
+
+# Chapters. `week` is the program week in which the chapter is read.
+[[chapters]]
+number = 1
+part = 1
+week = 1
+file = "chapters/part-1/ch01-the-ai-engineering-landscape.md"
+title = "The AI Engineering Landscape"
+
+[[chapters]]
+number = 2
+part = 1
+week = 1
+file = "chapters/part-1/ch02-python-for-professional-ai-development.md"
+title = "Python for Professional AI Development"
+
+[[chapters]]
+number = 3
+part = 1
+week = 1
+file = "chapters/part-1/ch03-numerical-computing-and-data-manipulation.md"
+title = "Numerical Computing and Data Manipulation"
+
+[[chapters]]
+number = 4
+part = 1
+week = 2
+file = "chapters/part-1/ch04-the-mathematics-behind-machine-learning.md"
+title = "The Mathematics Behind Machine Learning"
+
+[[chapters]]
+number = 5
+part = 1
+week = 2
+file = "chapters/part-1/ch05-machine-learning-fundamentals.md"
+title = "How Machines Learn: Machine Learning Fundamentals"
+
+[[chapters]]
+number = 6
+part = 1
+week = 2
+file = "chapters/part-1/ch06-classical-machine-learning-algorithms.md"
+title = "Classical Machine Learning Algorithms"
+
+[[chapters]]
+number = 7
+part = 1
+week = 2
+file = "chapters/part-1/ch07-features-evaluation-and-model-selection.md"
+title = "Features, Evaluation and Model Selection"
+
+[[chapters]]
+number = 8
+part = 1
+week = 3
+file = "chapters/part-1/ch08-neural-networks-from-first-principles.md"
+title = "Neural Networks from First Principles"
+
+[[chapters]]
+number = 9
+part = 1
+week = 3
+file = "chapters/part-1/ch09-training-deep-neural-networks.md"
+title = "Training Deep Neural Networks in Practice"
+
+[[chapters]]
+number = 10
+part = 1
+week = 4
+file = "chapters/part-1/ch10-natural-language-processing-foundations.md"
+title = "Natural Language Processing Foundations"
+
+[[chapters]]
+number = 11
+part = 1
+week = 4
+file = "chapters/part-1/ch11-attention-and-the-transformer.md"
+title = "Attention and the Transformer Architecture"
+
+[[chapters]]
+number = 12
+part = 1
+week = 4
+file = "chapters/part-1/ch12-large-language-models.md"
+title = "Large Language Models"
+
+[[chapters]]
+number = 13
+part = 2
+week = 5
+file = "chapters/part-2/ch13-building-applications-on-llm-apis.md"
+title = "Building Applications on LLM APIs"
+
+[[chapters]]
+number = 14
+part = 2
+week = 5
+file = "chapters/part-2/ch14-prompt-engineering.md"
+title = "Prompt Engineering"
+
+[[chapters]]
+number = 15
+part = 2
+week = 5
+file = "chapters/part-2/ch15-structured-outputs-and-tool-calling.md"
+title = "Structured Outputs, Function Calling and Tool Use"
+
+[[chapters]]
+number = 16
+part = 2
+week = 6
+file = "chapters/part-2/ch16-embeddings-and-semantic-similarity.md"
+title = "Embeddings and Semantic Similarity"
+
+[[chapters]]
+number = 17
+part = 2
+week = 6
+file = "chapters/part-2/ch17-vector-search-and-vector-databases.md"
+title = "Vector Search and Vector Databases"
+
+[[chapters]]
+number = 18
+part = 2
+week = 7
+file = "chapters/part-2/ch18-retrieval-augmented-generation.md"
+title = "Retrieval-Augmented Generation"
+
+[[chapters]]
+number = 19
+part = 2
+week = 8
+file = "chapters/part-2/ch19-advanced-retrieval-techniques.md"
+title = "Advanced Retrieval Techniques"
+
+[[chapters]]
+number = 20
+part = 2
+week = 8
+file = "chapters/part-2/ch20-designing-an-enterprise-knowledge-assistant.md"
+title = "Designing an Enterprise Knowledge Assistant"
+
+[[chapters]]
+number = 21
+part = 3
+week = 9
+file = "chapters/part-3/ch21-from-language-models-to-agents.md"
+title = "From Language Models to Agents"
+
+[[chapters]]
+number = 22
+part = 3
+week = 9
+file = "chapters/part-3/ch22-memory-state-and-human-oversight.md"
+title = "Memory, State and Human Oversight"
+
+[[chapters]]
+number = 23
+part = 3
+week = 10
+file = "chapters/part-3/ch23-graph-based-agent-orchestration.md"
+title = "Graph-Based Agent Orchestration with LangGraph"
+
+[[chapters]]
+number = 24
+part = 3
+week = 10
+file = "chapters/part-3/ch24-multi-agent-systems.md"
+title = "Multi-Agent Systems"
+
+[[chapters]]
+number = 25
+part = 3
+week = 11
+file = "chapters/part-3/ch25-the-model-context-protocol.md"
+title = "The Model Context Protocol"
+
+[[chapters]]
+number = 26
+part = 3
+week = 12
+file = "chapters/part-3/ch26-designing-autonomous-business-agents.md"
+title = "Designing Autonomous Business Agents"
+
+[[chapters]]
+number = 27
+part = 4
+week = 13
+file = "chapters/part-4/ch27-evaluating-llm-and-rag-systems.md"
+title = "Evaluating LLM and RAG Systems"
+
+[[chapters]]
+number = 28
+part = 4
+week = 14
+file = "chapters/part-4/ch28-testing-ai-applications.md"
+title = "Testing AI Applications"
+
+[[chapters]]
+number = 29
+part = 4
+week = 14
+file = "chapters/part-4/ch29-observability-and-monitoring.md"
+title = "Observability and Monitoring"
+
+[[chapters]]
+number = 30
+part = 4
+week = 15
+file = "chapters/part-4/ch30-securing-ai-applications.md"
+title = "Securing AI Applications"
+
+[[chapters]]
+number = 31
+part = 4
+week = 16
+file = "chapters/part-4/ch31-performance-cost-and-reliability.md"
+title = "Performance, Cost and Reliability"
+
+[[chapters]]
+number = 32
+part = 5
+week = 17
+file = "chapters/part-5/ch32-containers-and-docker.md"
+title = "Containers and Docker"
+
+[[chapters]]
+number = 33
+part = 5
+week = 17
+file = "chapters/part-5/ch33-continuous-integration-and-delivery.md"
+title = "Continuous Integration and Continuous Delivery"
+
+[[chapters]]
+number = 34
+part = 5
+week = 18
+file = "chapters/part-5/ch34-cloud-computing-with-aws.md"
+title = "Cloud Computing with AWS"
+
+[[chapters]]
+number = 35
+part = 5
+week = 19
+file = "chapters/part-5/ch35-kubernetes.md"
+title = "Kubernetes"
+
+[[chapters]]
+number = 36
+part = 5
+week = 20
+file = "chapters/part-5/ch36-mlops-and-the-ml-lifecycle.md"
+title = "MLOps and the Machine Learning Lifecycle"
+
+[[chapters]]
+number = 37
+part = 5
+week = 20
+file = "chapters/part-5/ch37-model-serving-and-self-hosted-llms.md"
+title = "Model Serving and Self-Hosted LLMs"
+
+[[chapters]]
+number = 38
+part = 6
+week = 21
+file = "chapters/part-6/ch38-ai-system-design.md"
+title = "AI System Design"
+
+[[chapters]]
+number = 39
+part = 6
+week = 22
+file = "chapters/part-6/ch39-from-prototype-to-production.md"
+title = "From Prototype to Production"
+
+[[chapters]]
+number = 40
+part = 6
+week = 24
+file = "chapters/part-6/ch40-professional-practice-for-ai-engineers.md"
+title = "Professional Practice for AI Engineers"

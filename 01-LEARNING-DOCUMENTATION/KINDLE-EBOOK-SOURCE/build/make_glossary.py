@@ -1,0 +1,135 @@
+#!/usr/bin/env python3
+"""Generate the glossary from references/glossary.toml, and check term coverage.
+
+The glossary source is a TOML file with one entry per term::
+
+    terms = [
+      { term = "Broadcasting", ch = 3, def = "NumPy rules that ..." },
+      { term = "Large language model (LLM)", ch = 1, def = "...", aka = ["LLM", "LLMs"] },
+    ]
+
+Commands::
+
+    python3 make_glossary.py            # writes chapters/99-back-matter/glossary.md
+                                        # and the library copy 09-REFERENCE-MATERIAL/GLOSSARY.md
+    python3 make_glossary.py --check    # lists bold terms in written chapters that have no entry
+
+The check is a heuristic: bold text ending with "." or ":" (lead-in phrases),
+and bold text starting with "Chapter" or "Part", are not treated as terms.
+Bold emphasis that is deliberately not a glossary term is listed in the
+`ignore` array of glossary.toml.
+"""
+
+from __future__ import annotations
+
+import argparse
+import re
+import sys
+import tomllib
+from pathlib import Path
+
+SOURCE_ROOT = Path(__file__).resolve().parent.parent
+GLOSSARY_SOURCE = SOURCE_ROOT / "references" / "glossary.toml"
+EBOOK_OUTPUT = SOURCE_ROOT / "chapters" / "99-back-matter" / "glossary.md"
+LIBRARY_OUTPUT = SOURCE_ROOT.parent / "AI-ENGINEERING-MASTER-PROGRAM" / "09-REFERENCE-MATERIAL" / "GLOSSARY.md"
+BOLD = re.compile(r"\*\*([^*]+?)\*\*")
+FENCE = re.compile(r"^\s*```")
+
+
+def load_terms() -> list[dict]:
+    terms = tomllib.loads(GLOSSARY_SOURCE.read_text(encoding="utf-8"))["terms"]
+    return sorted(terms, key=lambda t: t["term"].lower())
+
+
+def normalize(text: str) -> str:
+    text = re.sub(r"[`()]", "", text.lower()).strip()
+    return re.sub(r"\s+", " ", text)
+
+
+def known_names(terms: list[dict]) -> set[str]:
+    names: set[str] = set()
+    for entry in terms:
+        term = entry["term"]
+        names.add(normalize(term))
+        # "Large language model (LLM)" is known as both parts.
+        match = re.match(r"^(.*?)\s*\((.*?)\)$", term)
+        if match:
+            names.add(normalize(match.group(1)))
+            names.add(normalize(match.group(2)))
+        for alias in entry.get("aka", []):
+            names.add(normalize(alias))
+    return names
+
+
+def render(terms: list[dict], for_library: bool) -> str:
+    lines = ["# Glossary", ""]
+    if for_library:
+        lines += [
+            "Definitions of the technical terms used in the program. This file is generated from",
+            "`KINDLE-EBOOK-SOURCE/references/glossary.toml`, the same source as the ebook glossary;",
+            "edit the source, not this file. The number in brackets is the ebook chapter that explains the term.",
+            "",
+        ]
+    else:
+        lines += [
+            "This glossary defines the important terms used in the book. The number in brackets is the",
+            "chapter where the term is explained in detail.",
+            "",
+        ]
+    current = ""
+    for entry in terms:
+        letter = entry["term"][0].upper()
+        letter = letter if letter.isalpha() else "#"
+        if letter != current:
+            lines += [f"## {letter}", ""]
+            current = letter
+        lines.append(f"**{entry['term']}**: {entry['def']} [{entry['ch']}]")
+        lines.append("")
+    return "\n".join(lines).rstrip() + "\n"
+
+
+def written_chapters() -> list[Path]:
+    book = tomllib.loads((SOURCE_ROOT / "book.toml").read_text(encoding="utf-8"))
+    return [SOURCE_ROOT / c["file"] for c in book["chapters"] if (SOURCE_ROOT / c["file"]).exists()]
+
+
+def check(terms: list[dict]) -> int:
+    names = known_names(terms)
+    ignored = {normalize(x) for x in tomllib.loads(GLOSSARY_SOURCE.read_text(encoding="utf-8")).get("ignore", [])}
+    names |= ignored
+    missing: dict[str, str] = {}
+    for chapter in written_chapters():
+        in_fence = False
+        for line in chapter.read_text(encoding="utf-8").splitlines():
+            if FENCE.match(line):
+                in_fence = not in_fence
+                continue
+            if in_fence or line.lstrip().startswith(">"):
+                continue
+            for bold in BOLD.findall(line):
+                text = bold.strip()
+                if text.endswith((".", ":", "?")) or text.startswith(("Chapter", "Part")):
+                    continue
+                if normalize(text) not in names:
+                    missing.setdefault(text, chapter.name)
+    for text, chapter in sorted(missing.items(), key=lambda kv: kv[0].lower()):
+        print(f"missing: {text!r}  ({chapter})")
+    print(f"\n{len(terms)} glossary entries; {len(missing)} bold term(s) without an entry.")
+    return 1 if missing else 0
+
+
+def main() -> int:
+    parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    parser.add_argument("--check", action="store_true", help="report bold terms without a glossary entry")
+    args = parser.parse_args()
+    terms = load_terms()
+    if args.check:
+        return check(terms)
+    EBOOK_OUTPUT.write_text(render(terms, for_library=False), encoding="utf-8")
+    LIBRARY_OUTPUT.write_text(render(terms, for_library=True), encoding="utf-8")
+    print(f"Glossary written with {len(terms)} terms:\n  {EBOOK_OUTPUT}\n  {LIBRARY_OUTPUT}")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

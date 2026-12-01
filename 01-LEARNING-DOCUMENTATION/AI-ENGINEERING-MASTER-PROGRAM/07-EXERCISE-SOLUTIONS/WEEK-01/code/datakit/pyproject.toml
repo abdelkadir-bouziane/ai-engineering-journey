@@ -1,0 +1,42 @@
+[project]
+name = "datakit"
+version = "0.1.0"
+description = "Typed, tested utilities to profile and clean tabular data (Week 1 mini-project reference solution)"
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = [
+    "pandas>=3.0",
+    "pyarrow>=20",
+    "pydantic>=2.11",
+]
+
+[project.scripts]
+datakit = "datakit.cli:main"
+
+[dependency-groups]
+dev = [
+    "pytest>=8.4",
+    "pytest-cov>=6.0",
+    "ruff>=0.15",
+    "mypy>=1.18",
+    "pandas-stubs",
+]
+
+[build-system]
+requires = ["uv_build>=0.9,<0.14"]
+build-backend = "uv_build"
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP", "SIM", "RUF"]
+
+[tool.mypy]
+strict = true
+plugins = ["pydantic.mypy"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
