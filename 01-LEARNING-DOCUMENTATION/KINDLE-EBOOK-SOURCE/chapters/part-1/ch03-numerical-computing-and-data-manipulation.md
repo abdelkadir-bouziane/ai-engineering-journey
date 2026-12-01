@@ -45,7 +45,7 @@ Because several arrays can share the same memory, NumPy distinguishes **views**,
 
 **Vectorization** means expressing a computation as operations on whole arrays instead of loops over elements. The operation is then executed by optimized native code, which processes elements in tight loops over contiguous memory and often uses special CPU instructions that handle several numbers at once.
 
-The difference is not small. On the laptop used to prepare this book, computing the sum of the squares of ten million numbers took about 0.6 seconds with a Python loop and under 10 milliseconds with a single NumPy call: roughly 70 times faster. For more complex computations, factors of a hundred or more are common.
+The difference is not small. On the laptop used to prepare this book, computing the sum of the squares of ten million numbers took about half a second with a Python loop and about 4 milliseconds with a single NumPy call: more than 100 times faster. The gain depends on the operation, as the end of this section explains: expressions that create temporary arrays gain less, from a few times to a few tens of times.
 
 ```python
 total = 0.0
@@ -68,7 +68,7 @@ Aggregations take an `axis` argument that says which dimension is collapsed. For
  axis=0 ->  5     7     9     (sum(axis=0), down rows)
 ```
 
-One subtle point matters for performance with large arrays. An expression such as `(a * b).sum()` first creates a temporary array for `a * b`, then sums it. For very large arrays, these temporary arrays cost memory and time, and specialized functions that combine the steps (such as `np.dot` here) are faster. In the measurement above, the version with a temporary array was about three times slower than `np.dot`, while still far faster than the loop.
+One subtle point matters for performance with large arrays. An expression such as `(a * b).sum()` first creates a temporary array for `a * b`, then sums it. For very large arrays, these temporary arrays cost memory and time, and specialized functions that combine the steps (such as `np.dot` here) are faster. In the measurement above, the version with a temporary array took about 22 milliseconds: about 20 times faster than the loop, but five times slower than `np.dot`. Element-by-element Python loops over a NumPy array are the worst case of all, because each element is first converted to a separate Python object.
 
 ## 3.4 Indexing, Slicing and Reshaping
 
@@ -256,7 +256,7 @@ When data grows beyond a single machine, distributed engines such as Apache Spar
 - All data used in AI becomes arrays of numbers; think constantly in shapes and axes, because shape bugs are among the most common bugs in AI code.
 - A NumPy array stores numbers of one dtype in contiguous memory; dtype choice trades precision for memory, which is why deep learning uses 32-bit and 16-bit floats.
 - Slices are views that share memory with the original array; fancy and boolean indexing return copies. Use `.copy()` when you need independence.
-- Vectorized operations run in native code and are often 20 to 100 times faster than Python loops; aggregations collapse the axis you specify.
+- Vectorized operations run in native code and are typically 10 to more than 100 times faster than Python loops, depending on the operation; aggregations collapse the axis you specify.
 - Broadcasting combines arrays of different shapes by stretching axes of size 1; it is powerful and can silently create huge arrays when shapes are wrong.
 - Use explicit, seeded random generators to make experiments reproducible.
 - pandas DataFrames are collections of typed columns; choose dtypes deliberately, prefer vectorized column operations to row-wise `apply`, and use `loc` for assignments. In pandas 3, derived objects behave as copies and text columns use the `str` dtype.

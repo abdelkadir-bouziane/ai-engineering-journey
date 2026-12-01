@@ -21,7 +21,7 @@ By the end of this lesson, you will be able to:
 
 ## Concept Recap
 
-A NumPy **ndarray** stores numbers of one **dtype** in a contiguous block of memory, described by a **shape** and **strides**. Operations on whole arrays run in native code: this **vectorization** is typically 20 to 100 times faster than Python loops. **Broadcasting** combines arrays of different shapes by stretching axes of size 1. Every model in this program, from linear regression to transformers, is built from these operations, and PyTorch tensors (Week 3) follow the same rules. Chapter 3 explains the memory model and the broadcasting rules in detail.
+A NumPy **ndarray** stores numbers of one **dtype** in a contiguous block of memory, described by a **shape** and **strides**. Operations on whole arrays run in native code: this **vectorization** is typically 10 to more than 100 times faster than Python loops, depending on the operation. **Broadcasting** combines arrays of different shapes by stretching axes of size 1. Every model in this program, from linear regression to transformers, is built from these operations, and PyTorch tensors (Week 3) follow the same rules. Chapter 3 explains the memory model and the broadcasting rules in detail.
 
 | Term | Definition |
 |---|---|
@@ -69,38 +69,71 @@ float64 would need 160 MB instead of 80 MB
 
 ```python
 import time
+from collections.abc import Callable
 
 rng = np.random.default_rng(seed=0)
 response_minutes = rng.lognormal(mean=3.2, sigma=0.8, size=2_000_000)
+as_list = response_minutes.tolist()  # the same numbers as a plain Python list
 
-start = time.perf_counter()
-total_loop = 0.0
-for value in response_minutes:
-    if value > 60:
-        total_loop += value - 60
-loop_seconds = time.perf_counter() - start
 
-start = time.perf_counter()
-overtime = response_minutes - 60
-total_vec = overtime[overtime > 0].sum()
-vec_seconds = time.perf_counter() - start
+def best_of_3(function: Callable[[], float]) -> float:
+    """Fastest of three runs, in seconds: the run least disturbed by other programs."""
+    timings = []
+    for _ in range(3):
+        start = time.perf_counter()
+        function()
+        timings.append(time.perf_counter() - start)
+    return min(timings)
 
-print("same result:", np.isclose(total_loop, total_vec))
-print("vectorized at least 10x faster:", loop_seconds / vec_seconds > 10)
+
+def overtime_loop() -> float:
+    total = 0.0
+    for value in as_list:
+        if value > 60:
+            total += value - 60
+    return total
+
+
+def overtime_vectorized() -> float:
+    overtime = response_minutes - 60
+    return float(overtime[overtime > 0].sum())
+
+
+def squares_loop() -> float:
+    total = 0.0
+    for value in as_list:
+        total += value * value
+    return total
+
+
+def squares_vectorized() -> float:
+    return float(np.dot(response_minutes, response_minutes))
+
+
+print("same results:", np.isclose(overtime_loop(), overtime_vectorized()),
+      np.isclose(squares_loop(), squares_vectorized()))
+print("masked sum: vectorized at least 2x faster:",
+      best_of_3(overtime_loop) / best_of_3(overtime_vectorized) > 2)
+print("sum of squares: vectorized at least 2x faster:",
+      best_of_3(squares_loop) / best_of_3(squares_vectorized) > 2)
 ```
 
 **Expected output**
 
 ```text
-same result: True
-vectorized at least 10x faster: True
+same results: True True
+masked sum: vectorized at least 2x faster: True
+sum of squares: vectorized at least 2x faster: True
 ```
 
 **How it works**
 
-- The loop computes "total minutes beyond a 60-minute target" one element at a time in Python.
-- The vectorized version expresses the same logic as whole-array operations: subtract, build a boolean mask, select, sum. Each operation is one call into native code.
-- The exact speed-up depends on your machine (on the machine used for this lesson it was between 20x and 100x), which is why the lesson prints a comparison instead of a time.
+- Both computations exist twice: a Python loop over a list, and a vectorized NumPy version. The first computes "total minutes beyond a 60-minute target"; the second, a sum of squares.
+- The vectorized masked sum is several whole-array operations: subtract, build a boolean mask, select, sum. Each is one call into native code, but each also **creates a temporary array** and reads and writes memory. The sum of squares is a **single call** (`np.dot`) to an optimized numerical routine that reads the data once, with no temporaries.
+- This is why speed-ups vary so much. On the machine used for this program (December 2026, best of several runs, 2 million values), the masked sum was about **4 times** faster than the list loop, while the sum of squares was about **100 times** faster. Vectorization is always worth it, but how much it gains depends on the operation.
+- Iterating **directly over a NumPy array** in a Python loop (`for value in response_minutes:`) is even slower than iterating over a list: each element is first converted to a NumPy scalar object. Measured here, that version of the masked loop took about 90 ms instead of 35 ms, making the vectorized version about 11 times faster. Never loop over NumPy arrays element by element.
+- `np.dot` is computed by OpenBLAS, the optimized linear-algebra library shipped with NumPy, which can use **several CPU threads** for large arrays. On an idle machine this is fast (0.15 ms here, versus 0.6 ms with a single thread). But with all 12 cores of the same machine busy with other programs, `np.dot` took about 9 ms: its threads had to compete for the cores, a problem called **thread oversubscription**. Limited to one thread (environment variable `OPENBLAS_NUM_THREADS=1`), it took 0.9 ms under the same load. Production ML services often limit library threads per process for this reason (Weeks 19 and 20).
+- Because timings vary with machine load, the lesson prints comparisons against a low threshold (2x) and takes the best of three runs, instead of printing times. Python 3.11 and later run loops considerably faster than older versions, so older tutorials often report larger gaps.
 - Use `np.isclose` to compare floats. Summing in a different order gives slightly different rounding, so exact equality can fail.
 
 ## Step 3: Axes and Aggregations
@@ -344,7 +377,7 @@ skew check: mean/median before=1.45, after log=1.00
 
 | Mistake | Symptom | Fix |
 |---|---|---|
-| Looping over array elements in Python | Code is 10-100x slower than necessary | Express the computation with array operations and masks |
+| Looping over array elements in Python | Code is roughly 10-100x slower than necessary | Express the computation with array operations and masks |
 | Modifying a slice that you thought was a copy | The original data changes mysteriously | `.copy()` when you need an independent array; check with `np.shares_memory` |
 | Combining shapes `(n,)` and `(n, 1)` | A huge `(n, n)` result, or a wrong but plausible number | Assert shapes; use `.ravel()` or `[:, 0]` |
 | Wrong `axis` in an aggregation | Means per row instead of per column | Remember: the axis you pass disappears from the shape |

@@ -20,24 +20,53 @@ print("float64 would need", features.astype(np.float64).nbytes // 1_000_000, "MB
       features.nbytes // 1_000_000, "MB")
 
 import time
+from collections.abc import Callable
 
 rng = np.random.default_rng(seed=0)
 response_minutes = rng.lognormal(mean=3.2, sigma=0.8, size=2_000_000)
+as_list = response_minutes.tolist()  # the same numbers as a plain Python list
 
-start = time.perf_counter()
-total_loop = 0.0
-for value in response_minutes:
-    if value > 60:
-        total_loop += value - 60
-loop_seconds = time.perf_counter() - start
 
-start = time.perf_counter()
-overtime = response_minutes - 60
-total_vec = overtime[overtime > 0].sum()
-vec_seconds = time.perf_counter() - start
+def best_of_3(function: Callable[[], float]) -> float:
+    """Fastest of three runs, in seconds: the run least disturbed by other programs."""
+    timings = []
+    for _ in range(3):
+        start = time.perf_counter()
+        function()
+        timings.append(time.perf_counter() - start)
+    return min(timings)
 
-print("same result:", np.isclose(total_loop, total_vec))
-print("vectorized at least 10x faster:", loop_seconds / vec_seconds > 10)
+
+def overtime_loop() -> float:
+    total = 0.0
+    for value in as_list:
+        if value > 60:
+            total += value - 60
+    return total
+
+
+def overtime_vectorized() -> float:
+    overtime = response_minutes - 60
+    return float(overtime[overtime > 0].sum())
+
+
+def squares_loop() -> float:
+    total = 0.0
+    for value in as_list:
+        total += value * value
+    return total
+
+
+def squares_vectorized() -> float:
+    return float(np.dot(response_minutes, response_minutes))
+
+
+print("same results:", np.isclose(overtime_loop(), overtime_vectorized()),
+      np.isclose(squares_loop(), squares_vectorized()))
+print("masked sum: vectorized at least 2x faster:",
+      best_of_3(overtime_loop) / best_of_3(overtime_vectorized) > 2)
+print("sum of squares: vectorized at least 2x faster:",
+      best_of_3(squares_loop) / best_of_3(squares_vectorized) > 2)
 
 # 4 tickets x 3 metrics: first response (min), resolution (h), satisfaction
 metrics = np.array([
