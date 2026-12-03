@@ -1,0 +1,76 @@
+# Arabic edition: metadata, interface strings and titles.
+# The reading order, file names and chapter numbers come from ../../book.toml;
+# the translated sources live in chapters/ with the same relative paths.
+# Titles of chapters that are not written yet are provisional.
+
+[metadata]
+title = "AI Engineering: الدليل الشامل"
+subtitle = "الأساس النظري لمهندسي الذكاء الاصطناعي التطبيقي والـ LLMs، من أسس الـ machine learning إلى أنظمة الذكاء الاصطناعي في بيئة الإنتاج"
+language = "ar"
+direction = "rtl"
+identifier = "urn:uuid:a51f0e62-9c3b-4d87-b2e6-7f4d08c93a21"
+publisher = "نسخة للدراسة الشخصية (غير مخصّصة للبيع)"
+rights = "مادة للدراسة الشخصية، غير منشورة وغير مخصّصة للبيع. العلامات التجارية المذكورة ملك لأصحابها."
+subject = ["الذكاء الاصطناعي", "Machine learning", "Large language models", "هندسة البرمجيات"]
+description = "كتاب نظري يرافق برنامج AI Engineering Master Program الممتد على 24 أسبوعًا. يشرح الـ machine learning والـ deep learning والـ transformers وتطبيقات الـ LLM والـ retrieval-augmented generation والـ AI agents والتقييم والأمن والبنية التحتية والـ MLOps، لمهندسي البرمجيات الذين ينتقلون إلى الـ AI engineering. المصطلحات التقنية مكتوبة بالإنجليزية."
+cover_image = "assets/cover.jpg"
+output = "../../02-KINDLE-EBOOK/AI-Engineering-Complete-Guide-AR.epub"
+
+[labels]
+preview = "نسخة تمهيدية"
+contents = "المحتويات"
+part = "الجزء"
+
+[parts]
+1 = "أسس الذكاء الاصطناعي والـ machine learning"
+2 = "تطبيقات الـ LLM والـ retrieval-augmented generation"
+3 = "الـ AI agents والأنظمة المستقلة"
+4 = "الـ AI engineering في بيئة الإنتاج"
+5 = "البنية التحتية للذكاء الاصطناعي والـ MLOps"
+6 = "التصميم المتقدّم لأنظمة الذكاء الاصطناعي والممارسة المهنية"
+
+[chapters]
+1 = "المشهد العام للـ AI engineering"
+2 = "لغة Python للتطوير الاحترافي في الذكاء الاصطناعي"
+3 = "الحوسبة العددية ومعالجة البيانات"
+4 = "الرياضيات التي يقوم عليها الـ machine learning"
+5 = "كيف تتعلّم الآلات: أساسيات الـ machine learning"
+6 = "خوارزميات الـ machine learning الكلاسيكية"
+7 = "الـ features والتقييم واختيار النموذج"
+8 = "الشبكات العصبية انطلاقًا من المبادئ الأولى"
+9 = "تدريب الشبكات العصبية العميقة عمليًا"
+10 = "أسس الـ NLP"
+11 = "الـ attention وبنية الـ transformer"
+12 = "الـ large language models"
+13 = "بناء التطبيقات على واجهات الـ LLM البرمجية"
+14 = "الـ prompt engineering"
+15 = "الـ structured outputs والـ function calling والـ tool use"
+16 = "الـ embeddings والتشابه الدلالي"
+17 = "الـ vector search والـ vector databases"
+18 = "الـ retrieval-augmented generation"
+19 = "تقنيات الـ retrieval المتقدّمة"
+20 = "تصميم Enterprise Knowledge Assistant"
+21 = "من النماذج اللغوية إلى الـ agents"
+22 = "الذاكرة والحالة والإشراف البشري"
+23 = "تنسيق الـ agents القائم على الـ graphs باستخدام LangGraph"
+24 = "الأنظمة متعدّدة الـ agents"
+25 = "الـ Model Context Protocol"
+26 = "تصميم agents أعمال مستقلة"
+27 = "تقييم أنظمة الـ LLM والـ RAG"
+28 = "اختبار تطبيقات الذكاء الاصطناعي"
+29 = "الـ observability والـ monitoring"
+30 = "تأمين تطبيقات الذكاء الاصطناعي"
+31 = "الأداء والتكلفة والموثوقية"
+32 = "الـ containers وDocker"
+33 = "الـ continuous integration والـ continuous delivery"
+34 = "الحوسبة السحابية باستخدام AWS"
+35 = "Kubernetes"
+36 = "الـ MLOps ودورة حياة الـ machine learning"
+37 = "الـ model serving والـ LLMs المستضافة ذاتيًا"
+38 = "تصميم أنظمة الذكاء الاصطناعي"
+39 = "من النموذج الأوّلي إلى الإنتاج"
+40 = "الممارسة المهنية للـ AI engineer"
+
+[glossary]
+title = "مسرد المصطلحات"
+intro = "يعرّف هذا المسرد المصطلحات المهمة في الكتاب. تُذكر المصطلحات التقنية بالإنجليزية، وهي اللغة التي ستصادفها بها في العمل؛ وحين يستعمل الكتاب مصطلحًا عربيًا، يُذكر بين قوسين. ويشير الرقم بين معقوفين إلى الفصل الذي يشرح المصطلح بالتفصيل."

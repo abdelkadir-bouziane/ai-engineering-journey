@@ -70,6 +70,7 @@ The learner started Week 1 on 2026-12-01. Keep at least one week of content ahea
 | Week 2 assignment reuses the **Week 1 Inside Airbnb data** for a regression comparison | Continuity with Week 1; covers regression, which the mini-project does not |
 | Functions that saved models depend on live in an importable module (`churn_data.py`) | joblib and pickle store functions by reference |
 | Per week: about **2.5 h of Core exercises**, the rest Stretch; lesson times are coding-along estimates for an experienced developer | Keeps the standard week near 21 hours (checked day by day in STUDY-PLAN) |
+| **Two ebook editions: English and Arabic** (no French edition, decided 2026-12-03). The Arabic edition is translated from the English chapters following `KINDLE-EBOOK-SOURCE/translations/TRANSLATION-GUIDE.md`: AI/ML/software jargon stays in English, explanations are in Arabic; built right to left | The learner reads the theory in Arabic while keeping the English vocabulary of the job |
 | Exercise IDs `W.L.N`, knowledge checks `KC W.L.N`; solutions (including the math refresher's) always in `07-EXERCISE-SOLUTIONS` | Unique, traceable, and solutions stay separate from exercises |
 
 ## 4. Build and Test Toolchain (Writing Sessions)
@@ -150,6 +151,6 @@ These tools live in the session's temporary folder, which a reboot can wipe. Rec
 
 1. Read this file and run `python3 01-LEARNING-DOCUMENTATION/tools/curriculum.py status`.
 2. Recreate the toolchain (section 4).
-3. Start **batch 2.3: Week 3 (Deep Learning with PyTorch) + ebook Chapters 8-9**, following the same process: research items first (section 6, Week 3), chapters, glossary update and check, dataset and code, lessons executed with `run_lesson.py`, exercises with tested solutions, mini-project and assignment with reference solutions, assessment, interview questions, week README, STUDY-PLAN check, link checks, preview EPUB with EPUBCheck, AZW3 with `ebook-convert`, status updates.
+3. Start **batch 2.3: Week 3 (Deep Learning with PyTorch) + ebook Chapters 8-9**, following the same process: research items first (section 6, Week 3), chapters, glossary update and check, dataset and code, lessons executed with `run_lesson.py`, exercises with tested solutions, mini-project and assignment with reference solutions, assessment, interview questions, week README, STUDY-PLAN check, link checks, **Arabic translation of the new chapters and glossary terms** (`translations/TRANSLATOR-BRIEF.md`, agents in waves of about 4), English and Arabic EPUBs with EPUBCheck, AZW3 files with `ebook-convert` (Arabic with `--extra-css assets/kindle-rtl-azw3.css`), copy to the Kindle if connected, status updates.
 
 **Instruction to give:** *"Continue the AI Engineering Master Program: start batch 2.3 (Week 3 and ebook chapters 8-9)."*

@@ -67,7 +67,7 @@ This book is a reflowable EPUB, so it adapts to your screen and to the font size
 - **Stop at the end of each section** and summarize it in one or two sentences. If you cannot, read it again before moving on.
 - **Keep a small list of open questions.** Bring that list to your computer and answer each question during the practical lessons.
 
-If you prefer a smaller font, wide tables may wrap across several lines. Every table in this book is kept narrow so that it remains readable on small screens.
+If you prefer a larger font, wide tables may wrap across several lines. Every table in this book is kept narrow so that it remains readable on small screens.
 
 ## What You Should Already Know
 

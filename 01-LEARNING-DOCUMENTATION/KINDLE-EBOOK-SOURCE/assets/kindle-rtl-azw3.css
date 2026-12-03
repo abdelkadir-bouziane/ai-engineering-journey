@@ -1,0 +1,5 @@
+/* Used only when converting the Arabic EPUB to AZW3 (ebook-convert --extra-css).
+   EPUB style sheets may not set the text direction, but Kindle needs it. */
+body, p, li, h1, h2, h3, h4, h5, h6, td, th, blockquote, dd, dt, ol, ul, nav { direction: rtl; unicode-bidi: embed; text-align: right; }
+pre, code { direction: ltr; unicode-bidi: embed; }
+pre { text-align: left; }

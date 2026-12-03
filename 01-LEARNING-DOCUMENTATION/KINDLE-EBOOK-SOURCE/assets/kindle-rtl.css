@@ -1,0 +1,47 @@
+/*
+ * Right-to-left additions for the Arabic edition, loaded after kindle.css.
+ * The text direction itself comes from dir attributes that build_epub.py adds
+ * to the XHTML files (EPUB style sheets may not use the CSS direction and
+ * unicode-bidi properties): dir="rtl" on every page, dir="ltr" on code, so that
+ * code, formulas and diagrams stay left to right. This file only mirrors the
+ * alignment, indents and borders.
+ */
+
+body {
+  line-height: 1.6;
+}
+
+body, p, li, h1, h2, h3, h4, h5, th, td {
+  text-align: right;
+}
+
+ul, ol {
+  padding-left: 0;
+  padding-right: 1.4em;
+}
+
+blockquote {
+  border-left: 0;
+  border-right: 0.25em solid #777777;
+  padding: 0.2em 0.8em 0.2em 0;
+}
+
+/* Code is English and reads left to right (dir="ltr" is set on pre and code). */
+pre, pre code {
+  text-align: left;
+}
+
+/* Pandoc title page stays centered. */
+section.titlepage, div.titlepage, .titlepage h1, h1.title, p.subtitle,
+p.author, p.date, p.publisher, div.rights {
+  text-align: center;
+}
+
+nav#toc ol {
+  padding-left: 0;
+  padding-right: 1.2em;
+}
+
+nav#toc > ol {
+  padding-right: 0;
+}
